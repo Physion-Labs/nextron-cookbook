@@ -58,7 +58,7 @@ the service has now, with prices: `nextron-cloud models`, or the console's Model
 | `qwen3.8-27b` | 27B | 8 | 64K | 64K | 32K | 16K | 16K | 64K | both | yes | `qwen3.8-27b-256k`: SFT, 256K |
 | `gemma-4-26b-a4b` | 26B (4B) | 8 | 64K | 64K | 32K | | 16K | 64K | both | | `gemma-4-26b-a4b-256k`: SFT, 256K |
 | `muse-glimmer-30b` | 30B | 8 | 128K | 64K | 32K | | 16K | 128K | images | | |
-| `qwen3.8-next-180b` | 180B (6B) | 16 | 64K | 64K | 32K | | 16K | | both | yes | `qwen3.8-next-180b-256k`: SFT, 256K |
+| `qwen3.8-next-180b` | 180B (6B) | 16 | 64K | 64K | 32K | | 16K | | both | yes | `qwen3.8-next-180b-256k`: SFT and LoRA, 256K |
 | `nemotron-3-super-120b` | 120B (12B) | 16 | 64K | 64K | 32K | | | | | | `nemotron-3-super-120b-256k`: SFT, 256K |
 | `mimo-311b` | 309B (15B) | 32 | 32K | 32K | 32K | | | | | | |
 | `glm-5.3-flash` | 321B (17B) | 32 | 32K | 32K | 32K | | | | | | |
@@ -73,8 +73,10 @@ the service has now, with prices: `nextron-cloud models`, or the console's Model
 
 GPUs: the H100s of the smallest setup a full-parameter job of that model runs on (some models take larger setups too).
 LoRA runs on fewer for the larger models: 8 for `nemotron-3-super-120b` and `qwen3.8-next-180b`, 16 for `mimo-311b`,
-`glm-5.3-flash` and `minimax-m3.1-flash`, 32 for `deepseek-v4.1-flash`, 64 for `kimi-k3.1-pro` (whose LoRA checkpoint is
-the adapters alone, about 1 GB; the others are merged into a full model). SFT and DPO train all weights; LoRA trains an adapter. RFT is managed GRPO with a built-in reward; Serverless RL runs your own loop.
+`glm-5.3-flash` and `minimax-m3.1-flash`, 32 for `deepseek-v4.1-flash`, 64 for `kimi-k3.1-pro`. A LoRA checkpoint is the
+adapters alone by default on `qwen3.5-4b`, `qwen3.8-27b`, `qwen3.6-35b-a3b`, `gemma-4-26b-a4b`, `muse-glimmer-30b`,
+Qwen3.8-Flash-Next and `kimi-k3.1-pro` (`lora_save: "merged"` for the full model); inference
+and `from_job` take either. SFT and DPO train all weights; LoRA trains an adapter. RFT is managed GRPO with a built-in reward; Serverless RL runs your own loop.
 Images and videos go in user messages (SFT, RFT, Serverless RL and the long-context ids; not DPO or validation sets) and
 are opened per organisation: `nextron-cloud models` lists them in a model's `input` when they are open to yours. The
 format, video settings and their cost: the SDK guide's
