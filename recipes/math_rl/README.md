@@ -30,7 +30,6 @@ variant whose steps are sized to fill the trainer's rows, `--steps 8 --rows 1 --
 | `qwen3.8-27b` | `--rows 1` | 35.2% -> 74.6% in 10 steps | 2,305-2,396 |
 | `muse-glimmer-30b` | `--rows 1` | 57.8% -> 79.4% in 8 steps | 1,860-2,210 |
 | `gemma-4-26b-a4b` | `--rows 1` | 51.2% -> 59.4% in 8 steps | 6,660-7,260 |
-| `qwen3.8-next-180b` (16 GPUs) | `--rows 1` | reward 0.28 -> 0.35 in 3 steps | 2,436-2,443 |
 
 A step of 64 problems takes 34-45 s on Qwen3.8-27B (about half sampling); the tinker-cookbook recipe on the same task
 takes about 60 s. More in [docs/results.md](../../docs/results.md).
