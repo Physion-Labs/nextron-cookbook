@@ -69,6 +69,7 @@ the service has now, with prices: `nextron-cloud models`, or the console's Model
 | `qwen3.5-4b` | 4B | 8 | 64K | 64K | | | | 64K | both | yes | |
 | `qwen3.5-9b`, `qwen3.5-9b-base` | 9B | 8 | 64K | 64K | | | | 64K | both | yes | |
 | `qwen3.6-35b-a3b`, `qwen3.5-35b-a3b-base` | 35B (3B) | 8 | 64K | 64K | | | | 64K | both | yes | |
+| `qwen4-35b-a3b` | 35B (3B) | 8 | 64K | 64K | 32K | 16K | 16K | 64K | both | | `qwen4-35b-a3b-1m`: SFT, 1M |
 
 GPUs: the H100s of the smallest setup a full-parameter job of that model runs on (some models take larger setups too).
 LoRA runs on fewer for the larger models: 8 for `nemotron-3-super-120b`, 16 for `mimo-311b`,
