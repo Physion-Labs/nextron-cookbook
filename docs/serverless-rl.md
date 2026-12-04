@@ -22,9 +22,9 @@ trap 'nextron-cloud rl stop "$RUN"' EXIT
 
 States: `queued` -> `starting` (the model loads; not billed) -> `ready` -> `closing` (not billed) -> `closed`, or `failed`.
 
-Price: per GPU-hour, by the kind of GPU: $3.50 per H100-hour. An RL run has one node of 8 GPUs, and you pay for all of them for the seconds the
-RL run is `ready` (`billable_seconds`). `rl start` without `--yes` shows the price and what is held for
-`--max-hours`; a failed RL run costs nothing.
+Price: per token, at the model's four prices per million (`nextron-cloud models`, `token_prices`): prompt tokens a
+sample reads, cached prompt tokens, sampled tokens and trained tokens. `rl start` without `--yes` shows them and what
+is held for `--max-hours`; the hold comes back when the run stops. A failed RL run costs nothing.
 
 After a crash, or whenever you are not sure, look and close. `billable_seconds` stops growing at `closing`:
 
@@ -90,7 +90,7 @@ again right away; if not, vLLM wakes so the next `sample` is served without a wa
 ## What you will see in the cookbook's output
 
 - `Pricing for Qwen/Qwen3.8-27B: TokenCostRates(...)` and the `cost/*` metrics are the cookbook's own estimate at
-  Tinker's per-token prices. They are not your NexCloud bill: an RL run is billed by time (`billable_seconds`).
+  Tinker's per-token prices. They are not your NexCloud bill: an RL run is billed by its tokens at NexCloud's prices (`rl.get(id).usage`).
 - The run name contains `32rank` and the end of a run prints `tinker://nx-.../weights/final`. Both come from the
   cookbook: all weights are trained, and those paths are not something you can load. The trained model is the
   run's (`jobs wait-checkpoint rl_...`). `rl_...` is the only id the `nextron-cloud` commands take.
