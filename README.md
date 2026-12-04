@@ -76,7 +76,7 @@ LoRA runs on fewer for the larger models: 8 for `nemotron-3-super-120b`, 16 for 
 adapters alone by default on `qwen3.5-4b`, `qwen3.8-27b`, `qwen3.6-35b-a3b`, `gemma-4-26b-a4b`, `muse-glimmer-30b`
 and `kimi-k3.1-pro` (`lora_save: "merged"` for the full model); inference
 and `from_job` take either. SFT and DPO train all weights; LoRA trains an adapter. RFT is managed GRPO with a built-in reward; Serverless RL runs your own loop.
-Images and videos go in user messages (SFT, RFT, Serverless RL and the long-context ids; not DPO or validation sets) and
+Images and videos go in user messages (SFT with its validation set, RFT, Serverless RL and the long-context ids; not DPO) and
 are opened per organisation: `nextron-cloud models` lists them in a model's `input` when they are open to yours. The
 format, video settings and their cost: the SDK guide's
 [media.md](https://github.com/Physion-Labs/nextron-python/blob/main/skills/nextron-cloud/references/media.md).

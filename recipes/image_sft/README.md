@@ -31,7 +31,7 @@ are open to yours. The format and limits are in the SDK guide's
 - `evaluate.py` checks the 362 test images as one dataset (`datasets.upload_images`) before it starts an inference
   run with `images=True`, gives them to the run, sends the 300 held-out prompts in one `sample` call
   (temperature 0, 16 tokens; `--base` gives a base model 512 to reason and scores its last answer), and stops the run.
-  `test.jsonl` is never uploaded for training: a dataset with images takes no validation set yet.
+  `test.jsonl` is never uploaded for training.
 
 ## Results
 

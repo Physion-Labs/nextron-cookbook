@@ -5,7 +5,7 @@
 
 Each video is 4 to 10 seconds of a square sliding left and right at its own speed; the reply says how many times it
 bounces and off which walls, in order. The answer is in the motion, not in any single frame. test.jsonl is held out:
-it is never uploaded (a dataset with videos takes no validation set yet), and the README evaluates on it.
+it is never uploaded, and the README evaluates on it.
 """
 import argparse
 import json

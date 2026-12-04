@@ -31,7 +31,7 @@ are open to yours. The format, the limits and what each video setting costs are 
 - `train.py` sizes the batch from the dataset's tokens at the job's video settings (the estimate counts them), so
   each GPU packs about 16K tokens a step. `--video-fps` (Qwen), `--video-max-frames` and `--video-frame-tokens`
   change the settings.
-- `test.jsonl` is held out: a dataset with videos takes no validation set yet, so the job reports training loss only.
+- `test.jsonl` is held out; the job runs without a validation set and reports training loss only.
 - `evaluate.py` uploads the 100 test videos as one dataset, starts an inference run of the job's model (it reads
   each video at the settings the job trained with), asks every question with greedy decoding and up to 120 tokens,
   then stops the run and deletes the videos. The run is billed by the hour while ready, a few minutes here.

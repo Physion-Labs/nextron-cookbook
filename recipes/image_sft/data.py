@@ -4,7 +4,7 @@
 
 Each sample shows one clock and asks for the time as H:MM; one in five shows two clocks and asks which is later (two
 images in one message). Faces, colours, numerals, hands and a small tilt vary. test.jsonl is held out: it is never
-uploaded (a dataset with images takes no validation set yet), and evaluate.py scores the trained model on it.
+uploaded, and evaluate.py scores the trained model on it.
 The README's results were measured on data drawn with Arial; another font changes the pictures a little.
 """
 import argparse
