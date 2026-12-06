@@ -5,7 +5,7 @@ This repository runs tinker-cookbook recipes on NexCloud Serverless RL. Read `RE
 
 Rules:
 
-- An RL run bills by time from the moment its model is loaded. Tell the user before you start one, and stop it
+- An RL run is billed by its tokens and keeps its GPUs and a hold of credits until it is stopped. Tell the user before you start one, and stop it
   (`nextron-cloud rl stop rl_... --wait`) after every recipe, whether it succeeded or failed. Check
   `nextron-cloud rl list` before you finish: nothing may be left `ready`.
 - Never print the API key or write it to a file. `nextron-cloud rl env` prints shell lines that refer to

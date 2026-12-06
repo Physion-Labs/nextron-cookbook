@@ -34,7 +34,7 @@ are open to yours. The format, the limits and what each video setting costs are 
 - `test.jsonl` is held out; the job runs without a validation set and reports training loss only.
 - `evaluate.py` uploads the 100 test videos as one dataset, starts an inference run of the job's model (it reads
   each video at the settings the job trained with), asks every question with greedy decoding and up to 120 tokens,
-  then stops the run and deletes the videos. The run is billed by the hour while ready, a few minutes here.
+  then stops the run and deletes the videos. The run is billed by its tokens.
 
 ## Results
 

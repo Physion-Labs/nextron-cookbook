@@ -2,9 +2,9 @@
 
     python recipes/video_sft/evaluate.py job_...          # inference run, 100 prompts, scores; stops the run
 
-The run reads each video with the frame settings the job trained with. An inference run is billed by the hour from
-ready to stopped (a minute or two here). The test videos are checked first, as one dataset of your organisation,
-before the run starts, so the run does not wait for them while billed.
+The run reads each video with the frame settings the job trained with. An inference run is billed by its
+tokens. The test videos are checked first, as one dataset of your organisation,
+before the run starts, so the run does not wait for them.
 """
 import argparse
 import json

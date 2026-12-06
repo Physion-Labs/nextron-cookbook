@@ -32,5 +32,5 @@ Qwen3.8-27B, one node of 8 H100, learning rate 2e-6:
 | a step at full rows (~1,550 games, ~430K tokens) | 55 s sampling (10 turns), 22 s training at 2,500 tokens/s/GPU, 57 s in the loop's own turns |
 
 The task is learned in one step; after that almost every group scores the same and teaches nothing, so 5 steps is
-enough. The four steps cost $6.42 (826 s at $28 an hour, the model's load not billed). For a harder version raise the
+enough. The four steps took 826 s. For a harder version raise the
 upper bound or lower the number of guesses.

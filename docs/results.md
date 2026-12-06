@@ -108,8 +108,8 @@ a second at any batch size):
 | 2,048 | 72 s |
 | 4,096 | 150 s |
 
-So a large step costs less per trained token: at three rows a GPU a step of ~1,950 replies takes 143-161 s and trains
-1.1-1.2M tokens, about $0.99-1.03 per 1M trained tokens at $28 an hour, against about $1.13 for the 64-problem step.
+So a large step trains more tokens a second: at three rows a GPU a step of ~1,950 replies takes 143-161 s and trains
+1.1-1.2M tokens.
 It does not learn more per sampled problem: a larger step is fewer updates for the same samples. Use `--rows` when the
 reward is noisy and you want large batches, or to spend less per token; the default suits a first run. A step that is
 a few tokens over a multiple of the capacity opens one more row on every GPU, each half empty, which is why the example
@@ -153,7 +153,7 @@ keep their sizes; above 300K tokens a step you are within 15% of the best rate.
 `forward` on 4 sequences of about 90 sampled tokens: 0.6 s. Its logprobs differ from the sampler's own by at most
 0.07-0.12 on a token and from the trainer's by at most 0.11-0.16 (bf16 arithmetic in different batch shapes).
 
-A client killed with `kill -9` at 04:03:42: the run was `closing` by 04:07:04 with `billable_seconds` frozen (the
+A client killed with `kill -9` at 04:03:42: the run was `closing` by 04:07:04 (the
 gateway finishes after 180 s without a heartbeat).
 
 ## Sampler and trainer agreement

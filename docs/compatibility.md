@@ -12,12 +12,12 @@ Tested with `tinker` 0.39.0 and `tinker-cookbook` 0.6.1.
 | Single-turn and multi-turn sequences (environment tokens between the model's turns) | yes |
 | Adam parameters per step | yes, except `grad_clip_norm` |
 | `forward` (no update) and `compute_logprobs`: the current weights' logprobs, scored by the sampler | yes |
-| `get_server_capabilities`, `get_info`, tokenizer lookup | yes |
+| `get_server_capabilities`, `get_info`, tokenizer lookup | yes. On `qwen4-35b-a3b`, `get_tokenizer()` cannot load the model's tokenizer: `pip install tiktoken xgrammar`, then `AutoTokenizer.from_pretrained("Qwen/Qwen4-35B-A3B", trust_remote_code=True)` |
 | `loss_fn` `stable_reinforce` | not yet (its definition is not public). Pass `loss_fn=importance_sampling`. |
 | Per-token advantages (the cookbook's `kl_penalty_coef` > 0) | not yet |
 | Custom losses (`forward_backward_custom`) | not yet |
 | Sampling from earlier weights or a saved checkpoint | not yet |
-| Named checkpoints during a run, `load_state` | not yet. The model is saved when the run ends. |
+| Named checkpoints during a run, `load_state` | not yet. `save_state` returns a path and saves nothing under that name; the model is saved when the run ends. |
 | LoRA | no: all weights are trained |
 | Images in prompts | not through Tinker's API; this SDK's `rl.connect` takes them ([`recipes/rl_images.py`](../recipes/rl_images.py)) |
 | More than one training client, or a second model, in one RL run | no |

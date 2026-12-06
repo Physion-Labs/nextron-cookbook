@@ -1,7 +1,7 @@
 """The smallest Serverless RL loop: sample a batch, score it in your own code, train one step, repeat.
 
     export NEXTRON_API_KEY=nk_live_...
-    nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --yes     # prints the run's id; billed from ready
+    nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --yes     # prints the run's id
     nextron-cloud rl wait rl_...
     python recipes/rl_basic.py rl_...                                  # 5 steps, about 4 minutes; stops the run
     nextron-cloud rl stop rl_... --wait                                # always, in case the loop stopped early

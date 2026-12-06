@@ -20,18 +20,18 @@ In a script, stop it in a `trap` so a failed loop does not leave the RL run up:
 trap 'nextron-cloud rl stop "$RUN"' EXIT
 ```
 
-States: `queued` -> `starting` (the model loads; not billed) -> `ready` -> `closing` (not billed) -> `closed`, or `failed`.
+States: `queued` -> `starting` (the model loads) -> `ready` -> `closing` -> `closed`, or `failed`.
 
 Price: per token, at the model's four prices per million (`nextron-cloud models`, `token_prices`): prompt tokens a
 sample reads, cached prompt tokens, sampled tokens and trained tokens. `rl start` without `--yes` shows them and what
 is held for `--max-hours`; the hold comes back when the run stops. A failed RL run costs nothing.
 
-After a crash, or whenever you are not sure, look and close. `billable_seconds` stops growing at `closing`:
+After a crash, or whenever you are not sure, look and close. A run that is `ready` keeps its GPUs and its hold:
 
 ```bash
-nextron-cloud rl list                    # anything "ready" is being billed
+nextron-cloud rl list                    # anything "ready" is still open
 nextron-cloud rl stop rl_... --wait
-nextron-cloud rl get rl_...             # "closed", and the billable_seconds you pay for
+nextron-cloud rl get rl_...             # "closed", and the usage you pay for
 ```
 
 A `trap` does not run when the shell itself is killed with SIGKILL; then the missing heartbeats stop the run
@@ -45,13 +45,13 @@ An RL run holds **one training loop**. It begins to stop when:
   `rl.train` and `supervised.train` loops, which the recipes here run, do this;
 - your training client goes away without ending its session: a script that made a bare `tinker.ServiceClient()` and
   returned (the SDK does not end the session by itself when the process exits), a killed process, a lost network. The
-  SDK's heartbeats stop, and after 3 minutes without one the run stops as if the client had finished. Those minutes
-  are billed: stop it yourself to stop billing sooner;
+  SDK's heartbeats stop, and after 3 minutes without one the run stops as if the client had finished. Stop it
+  yourself to release it sooner;
 - `--max-hours` have passed;
 - `--idle-timeout` seconds (30 minutes unless you set it) passed without a sample or a training step.
 
-Billing is by the RL run's time from `ready` until it begins to stop. The engine then saves the model if it trained any
-step and releases the GPUs about a minute later (`closed`). The saved model is fetched with the run id:
+When the run begins to stop, the engine saves the model if it trained any
+step and releases the GPUs a few minutes later (`closed`); its tokens are charged then. The saved model is fetched with the run id:
 `nextron-cloud jobs wait-checkpoint rl_...`, `jobs download rl_... DEST`.
 
 A new run can start from a saved model instead of the base model, to go on from where an earlier run stopped.
@@ -100,7 +100,7 @@ again right away; if not, vLLM wakes so the next `sample` is served without a wa
   more on a small batch and about a minute more on the `math` recipe's 320K tokens, and its sampling can take 30 s more.
 - A recipe run with `eval_every=0` still downloads its evaluation dataset's metadata at start; nothing is evaluated.
 - `404 Not Found` lines from huggingface.co are the tokenizer library probing optional files. The first run also
-  downloads the tokenizer and the recipe's dataset to your machine (seconds to a minute, while the run is billed).
+  downloads the tokenizer and the recipe's dataset to your machine (seconds to a minute, while the run waits).
 
 ## Differences from Tinker
 

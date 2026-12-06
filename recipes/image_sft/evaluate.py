@@ -3,8 +3,8 @@
     python recipes/image_sft/evaluate.py job_...              # inference run, 300 prompts, scores; stops the run
     python recipes/image_sft/evaluate.py job_... --base       # for a near-untrained job: room to reason, last answer scored
 
-An inference run is billed by the hour from ready to stopped (a minute or two here). The test images are checked first,
-as one dataset of your organisation, before the run starts, so the run does not wait for them while billed.
+An inference run is billed by its tokens. The test images are checked first,
+as one dataset of your organisation, before the run starts, so the run does not wait for them.
 """
 import argparse
 import json

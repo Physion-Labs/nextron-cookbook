@@ -39,7 +39,7 @@ a one-line program and stops if the sandbox does not run it, so a missing sandbo
 ## Settings
 
 - 32 problems x 8 episodes a step, up to 4,096 new tokens a reply, learning rate 2e-6, temperature 1.
-- The time your sandbox takes is part of every step (`client_s`) and is billed like the rest: raise
+- The time your sandbox takes is part of every step (`client_s`), while the run's GPUs wait: raise
   `SANDBOX_MAX_CONCURRENCY` to the cores you have.
 
 ## Results
@@ -56,7 +56,7 @@ Qwen3.8-27B, one node of 8 H100, learning rate 2e-6, the sandbox on a laptop (16
 
 The first training step takes about 100 s longer (warm-up). The time in the sandbox depends on the programs: a training
 problem has about 100 tests, and one step with many slow programs spent 301 s there. The run was ready for 62 minutes
-and cost $29.10 (3,742 s at $28 an hour, the model's load not billed): two evaluations, six steps, and about seven
+(3,742 s): two evaluations, six steps, and about seven
 minutes of setup (loading the problems, a first check of the loop).
 
 `nextron-cookbook run code` ([docs/recipes.md](../../docs/recipes.md#code-multi-turn-with-a-tool)) trains on the same

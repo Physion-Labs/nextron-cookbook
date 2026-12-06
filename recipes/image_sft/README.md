@@ -70,4 +70,4 @@ rank-32 row.
 | LoRA rank 64 | 96.2% | 87.1% | $0.92 |
 | LoRA rank 32, 5 epochs | **98.3%** | **91.9%** | $1.53 |
 
-A run cost $0.92-$1.60 to train (1.5M tokens x 3 epochs, 69 steps) and $0.63-$1.19 of inference run time to score.
+A run cost $0.92-$1.60 to train (1.5M tokens x 3 epochs, 69 steps); scoring is billed by the inference run's tokens.

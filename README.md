@@ -42,7 +42,7 @@ Each recipe's settings and measured results are in its own README; an overview i
 | **Managed SFT** | a dataset and settings | the whole job; you get a checkpoint | per million tokens trained |
 | **DPO** (preference training) | prompts, each with a chosen and a rejected reply | the whole job; you get a checkpoint | per million tokens trained |
 | **RFT** (reinforcement fine-tuning) | prompts with answers and a built-in reward | the whole GRPO loop; you get a checkpoint | per million tokens |
-| **Serverless RL** | prompts and rewards from your own loop | every sample and every optimizer step, on GPUs kept for you | by the second the RL run is ready |
+| **Serverless RL** | prompts and rewards from your own loop | every sample and every optimizer step, on GPUs kept for you | per million tokens: prompts, samples, trained |
 
 After a job (Managed SFT, DPO or RFT), an **inference run** serves the trained model with an OpenAI-compatible API, so
 you can try it before downloading it, on the models that list `inference` in `nextron-cloud models`. The model of a
@@ -102,7 +102,7 @@ python recipes/chat_sft/train.py --yes                # train; prints the valida
 ## Quickstart: Serverless RL
 
 ```bash
-nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --yes     # prints the run's id; billed from ready
+nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --yes     # prints the run's id
 nextron-cloud rl wait rl_...                                       # until the model is loaded, 6-8 minutes
 python recipes/math_rl/train.py rl_... --steps 10 --eval-every 10   # sample, score here, train; stops the run
 nextron-cloud rl stop rl_... --wait                                # always, in case the loop stopped early

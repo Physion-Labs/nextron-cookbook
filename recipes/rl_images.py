@@ -1,7 +1,7 @@
 """Serverless RL with images in the prompts: name the colour that fills a picture, 0/1 reward, three steps.
 
     export NEXTRON_API_KEY=nk_live_...
-    nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --images --yes   # prints the run's id; billed from ready
+    nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --images --yes   # prints the run's id
     nextron-cloud rl wait rl_...
     python recipes/rl_images.py rl_...                                         # about 5 minutes; stops the run
     nextron-cloud rl stop rl_... --wait                                        # always, in case the loop stopped early
