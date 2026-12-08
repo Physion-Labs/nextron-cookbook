@@ -17,8 +17,8 @@ python recipes/video_sft/evaluate.py job_...          # serve the trained model,
 python recipes/video_sft/train.py --model gemma-4-26b-a4b --lora --learning-rate 1e-4 --video-frame-tokens 140 --yes
 ```
 
-Videos are opened organisation by organisation: `nextron-cloud models` lists `video` in a model's `input` when they
-are open to yours. The format, the limits and what each video setting costs are in the SDK guide's
+`nextron-cloud models` lists `video` in the `input` of the models that take videos. The format, the limits and what
+each video setting costs are in the SDK guide's
 [media.md](https://github.com/Physion-Labs/nextron-python/blob/main/skills/nextron-cloud/references/media.md).
 
 ## What the scripts do

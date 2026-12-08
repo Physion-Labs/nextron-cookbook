@@ -15,8 +15,8 @@ python recipes/image_sft/train.py --model qwen3.5-9b --lora --yes
 python recipes/image_sft/evaluate.py job_...                      # serves the job's model, scores test.jsonl, stops the run
 ```
 
-Images are opened organisation by organisation: `nextron-cloud models` lists `image` in a model's `input` when they
-are open to yours. The format and limits are in the SDK guide's
+`nextron-cloud models` lists `image` in the `input` of the models that take images. The format and limits are in the
+SDK guide's
 [media.md](https://github.com/Physion-Labs/nextron-python/blob/main/skills/nextron-cloud/references/media.md).
 
 ## What the scripts do

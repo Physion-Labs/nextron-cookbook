@@ -9,8 +9,7 @@
 `datasets.upload` packs the JSONL and every video it names into one upload; the server checks and re-encodes the
 videos. `--video-fps` (Qwen), `--video-max-frames` and `--video-frame-tokens` choose how training samples each video
 (the estimate shows the dataset's tokens at those settings). Then evaluate.py serves the job's model and scores it on
-test.jsonl. Videos are opened organisation by organisation: `nextron-cloud models`
-lists `video` in a model's `input` when they are open to yours.
+test.jsonl. `nextron-cloud models` lists `video` in the `input` of the models that take videos.
 """
 import argparse
 import hashlib

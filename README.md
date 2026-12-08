@@ -56,8 +56,8 @@ the service has now, with prices: `nextron-cloud models`, or the console's Model
 | Model | Size (active) | GPUs | SFT | LoRA | DPO | RFT | Serverless RL | Inference | Images, videos | Tool calls | Longer samples |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `qwen3.8-27b` | 27B | 8 | 64K | 64K | 32K | 16K | 16K | 64K | both | yes | `qwen3.8-27b-256k`: SFT, 256K |
-| `gemma-4-26b-a4b` | 26B (4B) | 8 | 64K | 64K | 32K | | 16K | 64K | both | | `gemma-4-26b-a4b-256k`: SFT, 256K |
-| `muse-glimmer-30b` | 30B | 8 | 128K | 64K | 32K | | 16K | 128K | images | | |
+| `gemma-4-26b-a4b` | 26B (4B) | 8 | 64K | 64K | 32K | 16K | 16K | 64K | both | | `gemma-4-26b-a4b-256k`: SFT, 256K |
+| `muse-glimmer-30b` | 30B | 8 | 128K | 64K | 32K | 16K | 16K | 128K | images | | |
 | `nemotron-3-super-120b` | 120B (12B) | 16 | 64K | 64K | 32K | | | | | | `nemotron-3-super-120b-256k`: SFT, 256K |
 | `mimo-311b` | 309B (15B) | 32 | 32K | 32K | 32K | | | | | | |
 | `glm-5.3-flash` | 321B (17B) | 32 | 32K | 32K | 32K | | | | | | |

@@ -6,9 +6,9 @@
     python recipes/image_sft/train.py --yes                   # start the job, follow it, print the loss of every step
     python recipes/image_sft/train.py --model qwen3.5-9b --lora --yes
 
-`datasets.upload` packs the JSONL and every image it names into one upload; the server checks each image. Images are
-opened organisation by organisation: `nextron-cloud models` lists `image` in a model's `input` when they are open to
-yours. Then evaluate.py serves the job's model and scores it on test.jsonl.
+`datasets.upload` packs the JSONL and every image it names into one upload; the server checks each image.
+`nextron-cloud models` lists `image` in the `input` of the models that take images. Then evaluate.py serves the job's
+model and scores it on test.jsonl.
 """
 import argparse
 import hashlib
