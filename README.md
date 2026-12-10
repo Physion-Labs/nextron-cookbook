@@ -25,6 +25,7 @@ export NEXTRON_API_KEY="nk_live_..."       # create one in the console under API
 | [`chat_sft`](recipes/chat_sft/) | Managed SFT | [NoRobots](https://huggingface.co/datasets/HuggingFaceH4/no_robots): 9,500 human-written conversations |
 | [`image_sft`](recipes/image_sft/) | Managed SFT on images | read 6,000 analog clocks, one or two to a sample; full and LoRA on the small Qwen models |
 | [`video_sft`](recipes/video_sft/) | Managed SFT on video | count a square's bounces in 800 short videos, and name the walls |
+| [`gui_grounding`](recipes/gui_grounding/) | Managed SFT, images | [GroundGUI_RL](https://huggingface.co/datasets/PrentisAI/GroundGUI_RL): click the screen element an instruction describes, tested on six public GUI-grounding benchmarks |
 | [`chat_dpo`](recipes/chat_dpo/) | DPO | [UltraFeedback](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized): 4,000 prompts, each with a preferred and a rejected reply |
 | [`math_rft`](recipes/math_rft/) | RFT | MATH with the built-in `boxed` reward: NexCloud runs the whole loop |
 | [`math_rl`](recipes/math_rl/) | Serverless RL | MATH with your own grader |
