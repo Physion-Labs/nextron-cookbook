@@ -65,6 +65,30 @@ nextron-cloud rl start --model qwen3.8-27b --max-hours 2 --from-job rl_... --yes
 Measured on Qwen3.8-27B (2026-11-25) with the arithmetic task of `recipes/rl_basic.py`, 32 prompts and 4 replies each:
 a run from the base model went from a mean reward of 0.09 to 0.83 in 3 steps, and the run started from it began at 0.98.
 
+## Long context
+
+`--max-context` is 16,384 unless you set it. Agents whose conversation grows over many turns need more (a coding
+agent with tools fills 16K in 7-28 turns):
+
+| model | `--max-context` up to | one GPU a sequence up to |
+|---|---|---|
+| `qwen3.8-27b` | 262,144 | 65,536 |
+| `gemma-4-26b-a4b` | 262,144 | 131,072 |
+| `muse-glimmer-30b` | 131,072 | 65,536 |
+| `qwen4-35b-a3b` | 1,048,576 | 131,072 |
+
+`nextron-cloud models` shows each model's limit: `max_seq_len` of its `interactive` method.
+
+```bash
+nextron-cloud rl start --model qwen3.8-27b --max-hours 4 --max-context 131072 --yes
+```
+
+The length is fixed for the run and decides how every step trains, so ask for the length you need, not the most. Up
+to the one-GPU length of the table a sequence trains on one GPU, as at 16K. Above that, every step of the run splits
+its sequences over 2, 4 or 8 GPUs: the run's first training step compiles (2-6 minutes) and the run takes no images.
+Measured times are in the SDK guide's
+[serverless-rl.md](https://github.com/Physion-Labs/nextron-python/blob/main/skills/nextron-cloud/references/serverless-rl.md#long-context).
+
 ## What each call does
 
 | Tinker call | On NexCloud |

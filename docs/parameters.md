@@ -50,7 +50,7 @@ nextron-cookbook run math loss_fn=ppo 'loss_fn_config={"clip_low_threshold": 0.9
 |---|---|---|
 | `--model` | | the model to load |
 | `--max-hours` | required | the run stops itself after this long; credits for it are held when it starts |
-| `--max-context` | 16384 | longest prompt + reply, and longest training sequence, in tokens |
+| `--max-context` | 16384 | longest prompt + reply, and longest training sequence, in tokens; up to 131,072-1,048,576 by model ([serverless-rl.md](serverless-rl.md#long-context)) |
 | `--max-grad-norm` | 1.0 | gradient clipping for every step |
 | `--no-grad-clip` | clipping on | no gradient clipping. A step is 1.5-2.7 s shorter (the optimizer then runs beside the backward pass): 2,280-2,350 -> 2,600-2,650 trained tokens/s/GPU on `muse-glimmer-30b`. Clipping guards against a rare very large gradient; keep it on unless your runs are stable |
 | `--idle-timeout` | 1800 | seconds without a sample or a training step before the run stops |
