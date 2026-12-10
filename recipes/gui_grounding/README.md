@@ -16,6 +16,11 @@ differ significantly on any set.
 
 ## Results
 
+![Bar chart of GUI grounding accuracy on six benchmarks: Qwen4-35B-A3B untrained, fine-tuned, and Gemini 4 Neon](results/qwen4_vs_gemini4_neon.png)
+
+Figure 1. **Fine-tuned Qwen4-35B-A3B and Gemini 4 Neon.** The fine-tuned bar is the better of LoRA and full
+fine-tuning on each benchmark (Table 1); the Gemini 4 Neon scores are a lower bound (see below Table 1).
+
 **Setup.** Six test sets, 14,486 items in all, at full resolution, greedy decoding, thinking off. The untrained model
 is Qwen4-35B-A3B under the same evaluation protocol. Confidence intervals (95%) resample whole screenshots.
 
