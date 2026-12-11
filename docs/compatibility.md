@@ -1,24 +1,28 @@
 # Compatibility
 
-Tested with `tinker` 0.39.0 and `tinker-cookbook` 0.6.1.
+Tested with `tinker` 0.39.0 and `tinker-cookbook` 0.6.1; the API rows added on 2026-12-10 (per-token advantages, `dro`,
+`gspo`, custom losses, `grad_clip_norm`, `seed`, top-k logprobs, LoRA) with `tinker` 0.43.0.
 
 ## Tinker API
 
 | | Status |
 |---|---|
-| Sampling: `num_samples`, `max_tokens`, stop strings and token ids, `temperature`, `top_p`, `top_k`, logprobs | yes |
+| Sampling: `num_samples`, `max_tokens`, stop strings and token ids, `temperature`, `top_p`, `top_k`, `seed`, logprobs | yes |
+| `topk_sample_logprobs`, `topk_prompt_logprobs`, `prompt_logprobs_last_n` | yes |
+| `target_prompt_logprobs`, `prompt_alt_tokens_k` (logprobs of tokens you name) | no: ask for a position's likeliest tokens with `topk_prompt_logprobs` |
 | `forward_backward` + `optim_step`, `loss_fn` `importance_sampling`, `ppo`, `cispo` | yes |
-| `loss_fn` `cross_entropy` (weights 0, or one value per sequence) | yes |
+| `loss_fn` `cross_entropy`, a weight per token | yes |
+| Per-token advantages (the cookbook's `kl_penalty_coef` > 0) | yes |
+| `loss_fn` `dro` (`loss_fn_config={"beta": ...}`) and `gspo` | yes. A `gspo` step with a `sequence_ratio_mask`, or in a run whose sequences are split over GPUs ([serverless-rl.md](serverless-rl.md#long-context)), first scores its sequences at the current weights, billed as a forward pass |
+| Custom losses (`forward_backward_custom`) | yes; the loss function runs in your process. One forward pass and one training pass a step |
 | Single-turn and multi-turn sequences (environment tokens between the model's turns) | yes |
-| Adam parameters per step | yes, except `grad_clip_norm` |
+| Adam parameters per step | yes. `grad_clip_norm` applies in a run that clips gradients (the default); 0 keeps the run's `max_grad_norm` |
 | `forward` (no update) and `compute_logprobs`: the current weights' logprobs, scored by the sampler | yes |
 | `get_server_capabilities`, `get_info`, tokenizer lookup | yes. On `qwen4-35b-a3b`, `get_tokenizer()` cannot load the model's tokenizer: `pip install tiktoken xgrammar`, then `AutoTokenizer.from_pretrained("Qwen/Qwen4-35B-A3B", trust_remote_code=True)` |
 | `loss_fn` `stable_reinforce` | not yet (its definition is not public). Pass `loss_fn=importance_sampling`. |
-| Per-token advantages (the cookbook's `kl_penalty_coef` > 0) | not yet |
-| Custom losses (`forward_backward_custom`) | not yet |
 | Sampling from earlier weights or a saved checkpoint | not yet |
 | Named checkpoints during a run, `load_state` | not yet. `save_state` returns a path and saves nothing under that name; the model is saved when the run ends. |
-| LoRA | no: all weights are trained |
+| LoRA | yes, when the run is started with a rank (`nextron-cloud rl start --lora-rank 32`); the training client's `rank` must be the run's. A run started without one trains all weights and ignores `lora_config` |
 | Images in prompts | not through Tinker's API; this SDK's `rl.connect` takes them ([`recipes/rl_images.py`](../recipes/rl_images.py)), except in a run whose sequences are split over GPUs ([serverless-rl.md](serverless-rl.md#long-context)) |
 | More than one training client, or a second model, in one RL run | no |
 

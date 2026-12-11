@@ -67,7 +67,7 @@ a run from the base model went from a mean reward of 0.09 to 0.83 in 3 steps, an
 
 ## Long context
 
-`--max-context` is 16,384 unless you set it. Agents whose conversation grows over many turns need more (a coding
+`--max-context` is 65,536 unless you set it (16,384 with `--images`). Agents whose conversation grows over many turns need more (a coding
 agent with tools fills 16K in 7-28 turns):
 
 | model | `--max-context` up to | one GPU a sequence up to |
@@ -93,7 +93,7 @@ Measured times are in the SDK guide's
 
 | Tinker call | On NexCloud |
 |---|---|
-| `create_lora_training_client(base_model=...)` | attaches to the run's model. All weights are trained; rank and the other LoRA settings are ignored. A second training client is refused. |
+| `create_lora_training_client(base_model=...)` | attaches to the run's model. A run started with `--lora-rank N` trains LoRA adapters: pass `rank=N` (another rank is refused with the run's). A run started without it trains all weights and ignores rank and the other LoRA settings. A second training client is refused. |
 | `save_weights_and_get_sampling_client()` | vLLM wakes with the current weights (3-4 s after a step; instant if already awake). |
 | `sample(...)` | joins vLLM's running batch on all 8 GPUs. Equal prompts with equal settings are merged into one request with a larger n. The stop token is part of the reply, with its logprob. |
 | `forward(data, loss_fn)` | no update: vLLM scores the sequences under the current weights (under a second for a few sequences). |
@@ -128,8 +128,9 @@ again right away; if not, vLLM wakes so the next `sample` is served without a wa
 
 ## Differences from Tinker
 
-- Full-parameter training, so learning rates are about 10x lower than the cookbook's LoRA defaults (1e-6 to 2e-6 for
-  RL on the 27B model).
+- Full-parameter training unless the run was started with `--lora-rank`, so learning rates are about 10x lower than
+  the cookbook's LoRA defaults (1e-6 to 2e-6 for RL on the 27B model). A LoRA run takes about 1e-5 (on
+  `muse-glimmer-30b` not more: its answers degraded within four steps at 1e-4 in our check).
 - One model per RL run. A recipe that needs a second model (a grader, an opponent, a teacher) has to point that
   client at another endpoint.
 - The losses and calls in [compatibility.md](compatibility.md) marked "not yet".
