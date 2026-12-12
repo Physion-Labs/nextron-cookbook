@@ -99,7 +99,8 @@ Measured times are in the SDK guide's
 | `forward(data, loss_fn)` | no update: vLLM scores the sequences under the current weights (under a second for a few sequences). |
 | `forward_backward(data, loss_fn)` | queued. Nothing runs yet, and its future resolves with the step: do not wait for it before `optim_step`. |
 | `optim_step(adam_params)` | vLLM sleeps; everything queued since the last step trains as one NexCloud step with these Adam parameters; the `forward_backward` futures resolve with the trained model's logprobs. |
-| `save_state()` / `save_weights...(name)` | returns a path, but named checkpoints during a run are not kept yet. |
+| `save_state(name)` | the weights as they are now, written between two steps and kept under that name (`nextron-cloud rl saves rl_...`); a run starts from one with `--from-job rl_.../<name>`. |
+| `save_weights_for_sampler(name)` | returns a path for a sampling client on the current weights; nothing is stored. |
 | `create_sampling_client(base_model=...)` | samples from the run's current weights. Refused once training has started, because the base weights are gone from the GPUs. |
 
 ## Timing of one step
@@ -115,9 +116,9 @@ again right away; if not, vLLM wakes so the next `sample` is served without a wa
 
 - `Pricing for Qwen/Qwen3.8-27B: TokenCostRates(...)` and the `cost/*` metrics are the cookbook's own estimate at
   Tinker's per-token prices. They are not your NexCloud bill: an RL run is billed by its tokens at NexCloud's prices (`rl.get(id).usage`).
-- The run name contains `32rank` and the end of a run prints `tinker://nx-.../weights/final`. Both come from the
-  cookbook: all weights are trained, and those paths are not something you can load. The trained model is the
-  run's (`jobs wait-checkpoint rl_...`). `rl_...` is the only id the `nextron-cloud` commands take.
+- The run name contains `32rank` whatever the run trains: that comes from the cookbook. Without `--lora-rank` all
+  weights are trained. The end of a run prints `tinker://rl_.../weights/final`: a save named `final`
+  (`nextron-cloud rl saves rl_...`), beside the model the run saves when it stops (`jobs wait-checkpoint rl_...`).
 - `Retrying request ... because of try_again` is the SDK waiting for a result that takes longer than one poll (35 s):
   a long sampling round, the first training step, an evaluation. It is normal and needs no action.
 - The first step of an RL run is slower than the later ones (warm-up), whatever the loss: its training takes 20 s
