@@ -30,7 +30,7 @@ The four ways to train (managed SFT, DPO, RFT, Serverless RL) and the models eac
 | [`code_rl`](code_rl/) | Serverless RL | competitive programming: your code runs each solution's tests in a sandbox, a failed solution gets one more attempt | 687 Codeforces and LiveCodeBench problems, all tests pass: 44.3% -> 54.1% in 6 steps (Qwen3.8-27B) |
 | [`code`](../docs/recipes.md#code-multi-turn-with-a-tool) | Serverless RL, `tinker` SDK | competitive programming: two turns with a tool, the generated code runs in a sandbox | 687 Codeforces and LiveCodeBench problems, all tests pass: 20.7% -> 37.8% in 10 steps (Qwen3.8-27B) |
 
-The tinker-cookbook recipes (`math`, `code`, `gsm8k`, `sl`) run unchanged on an RL run: `nextron-cookbook run <name>`,
+The tinker-cookbook recipes (`math`, `code`, `gsm8k`, `sl`) run unchanged on an RL run: `nexcloud-cookbook run <name>`,
 see [docs/recipes.md](../docs/recipes.md).
 
 ## What the settings are tuned for

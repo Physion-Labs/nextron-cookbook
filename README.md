@@ -1,15 +1,15 @@
-# nextron-cookbook
+# nexcloud-cookbook
 
-[![tests](https://github.com/Physion-Labs/nextron-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/Physion-Labs/nextron-cookbook/actions/workflows/ci.yml)
-[![nextron-cloud on PyPI](https://img.shields.io/pypi/v/nextron-cloud?include_prereleases&label=nextron-cloud)](https://pypi.org/project/nextron-cloud/)
+[![tests](https://github.com/Physion-Labs/nexcloud-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/Physion-Labs/nexcloud-cookbook/actions/workflows/ci.yml)
+[![nextron-cloud on PyPI](https://img.shields.io/pypi/v/nextron-cloud?label=nextron-cloud)](https://pypi.org/project/nextron-cloud/)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Tested recipes for [NexCloud](https://nexcloud.physionlabs.ai). Each one is a real task with the settings we
 measured, the command that runs it and the results it got on the live service.
 
 ```bash
-git clone https://github.com/Physion-Labs/nextron-cookbook && cd nextron-cookbook
-uv venv && uv pip install --prerelease=allow -e ".[math]"
+git clone https://github.com/Physion-Labs/nexcloud-cookbook && cd nexcloud-cookbook
+uv venv && uv pip install -e ".[math]"
 source .venv/bin/activate
 export NEXTRON_API_KEY="nk_live_..."       # create one in the console under API keys
 ```
@@ -138,13 +138,13 @@ Code written for the `tinker` SDK runs unchanged against an RL run: point it at 
 ```bash
 nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --yes
 nextron-cloud rl wait rl_... && eval "$(nextron-cloud rl env rl_...)"   # sets TINKER_BASE_URL and TINKER_API_KEY
-nextron-cookbook check                       # the RL run answers: model, context length, one sampled reply
-nextron-cookbook run gsm8k                   # 3 short steps of the cookbook's math_rl recipe, about 2 minutes
+nexcloud-cookbook check                       # the RL run answers: model, context length, one sampled reply
+nexcloud-cookbook run gsm8k                   # 3 short steps of the cookbook's math_rl recipe, about 2 minutes
 nextron-cloud rl stop rl_... --wait
 ```
 
-`nextron-cookbook run <name> key=value ...` runs a cookbook recipe with our tested arguments and your changes;
-`nextron-cookbook show <name>` prints the command. Measured on one node of 8 H100, Qwen3.8-27B, all weights, tinker
+`nexcloud-cookbook run <name> key=value ...` runs a cookbook recipe with our tested arguments and your changes;
+`nexcloud-cookbook show <name>` prints the command. Measured on one node of 8 H100, Qwen3.8-27B, all weights, tinker
 0.39.0 and tinker-cookbook 0.6.1 unmodified ([docs/results.md](docs/results.md)):
 
 | Recipe | Held-out metric | Before | After | Steps |

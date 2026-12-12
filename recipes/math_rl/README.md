@@ -5,7 +5,7 @@ grade every reply on your machine, `train` on the rewards. The reward is 1 for a
 when the reply is cut at the token limit.
 
 ```bash
-pip install nextron-cloud "nextron-cookbook[math] @ git+https://github.com/Physion-Labs/nextron-cookbook"
+pip install nextron-cloud "nextron-cookbook[math] @ git+https://github.com/Physion-Labs/nexcloud-cookbook"
 export NEXTRON_API_KEY=nk_live_...
 nextron-cloud rl start --model qwen3.8-27b --max-hours 1 --yes
 nextron-cloud rl wait rl_...

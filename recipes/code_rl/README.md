@@ -9,7 +9,7 @@ The problems, tests and grader are tinker-cookbook's (DeepCoder: 24,287 training
 LiveCodeBench; 687 test problems from Codeforces and LiveCodeBench), the loop is NexCloud's own calls.
 
 ```bash
-pip install nextron-cloud "nextron-cookbook @ git+https://github.com/Physion-Labs/nextron-cookbook"
+pip install nextron-cloud "nexcloud-cookbook @ git+https://github.com/Physion-Labs/nexcloud-cookbook"
 docker run -d -p 127.0.0.1:8080:8080 \
   -v "$(python -c 'import tinker_cookbook, os; print(os.path.dirname(tinker_cookbook.__file__))')/recipes/code_rl/sandbox_config/local.yaml:/root/sandbox/sandbox/configs/local.yaml" \
   volcengine/sandbox-fusion:server-20250609
@@ -59,6 +59,6 @@ problem has about 100 tests, and one step with many slow programs spent 301 s th
 (3,742 s): two evaluations, six steps, and about seven
 minutes of setup (loading the problems, a first check of the loop).
 
-`nextron-cookbook run code` ([docs/recipes.md](../../docs/recipes.md#code-multi-turn-with-a-tool)) trains on the same
+`nexcloud-cookbook run code` ([docs/recipes.md](../../docs/recipes.md#code-multi-turn-with-a-tool)) trains on the same
 problems with tinker-cookbook's loop, where the model may call a tool that runs its code. Its 20.7% -> 37.8% is a
 different measurement: here every failed first attempt gets a second one.

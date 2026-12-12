@@ -1,5 +1,5 @@
 [project]
-name = "nextron-cookbook"
+name = "nexcloud-cookbook"
 dynamic = ["version"]
 description = "tinker-cookbook recipes on NexCloud: tested settings, results, and what is supported."
 readme = "README.md"
@@ -7,14 +7,15 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Physion Labs", email = "support@physionlabs.ai" }]
-keywords = ["nextron", "physion", "tinker", "reinforcement-learning", "fine-tuning"]
-# The versions the recipes were measured with. Newer ones may work; `nextron-cookbook check` tells you.
-dependencies = ["nextron-cloud>=0.1.0rc43", "tinker==0.39.0", "tinker-cookbook==0.6.1"]
+keywords = ["nexcloud", "nextron", "physion", "tinker", "reinforcement-learning", "fine-tuning"]
+# The versions the recipes were measured with. Newer ones may work; `nexcloud-cookbook check` tells you.
+dependencies = ["nextron-cloud>=0.1.0", "tinker==0.39.0", "tinker-cookbook==0.6.1"]
 
 [project.optional-dependencies]
 math = ["tinker-cookbook[math-rl]==0.6.1"]
 
 [project.scripts]
+nexcloud-cookbook = "nextron_cookbook.cli:main"
 nextron-cookbook = "nextron_cookbook.cli:main"
 
 [project.urls]

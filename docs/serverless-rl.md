@@ -10,7 +10,7 @@ machine; only tokens, sampler logprobs and advantages travel.
 nextron-cloud rl start --model qwen3.8-27b --max-hours 2 --max-context 16384 --name math-try --yes
 nextron-cloud rl wait rl_...           # until the model is loaded, 6-8 minutes; progress on stderr
 eval "$(nextron-cloud rl env rl_...)"
-python my_tinker_loop.py                      # or: nextron-cookbook run math
+python my_tinker_loop.py                      # or: nexcloud-cookbook run math
 nextron-cloud rl stop rl_... --wait   # always; returns when the GPUs are released
 ```
 

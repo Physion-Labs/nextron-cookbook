@@ -6,7 +6,7 @@ Setup for every run: one node of 8 H100, Qwen3.8-27B, all weights trained, think
 
 ## math
 
-`nextron-cookbook run math max_steps=60` (64 problems x 8 replies, 512 tokens, learning rate 2e-6). 48 minutes for
+`nexcloud-cookbook run math max_steps=60` (64 problems x 8 replies, 512 tokens, learning rate 2e-6). 48 minutes for
 the job: model load, 60 steps, 7 evaluations of 500 problems.
 
 | Step | MATH-500 correct | Answer in the right format | Reply tokens |
@@ -22,13 +22,13 @@ use the whole 512 tokens; 20-30 s and about 12 s once replies are shorter; wake 
 RL run took 75 s (warm-up). Most of the gain is the model learning to finish inside 512 tokens: at step 0 it runs out
 of room on 65% of the problems.
 
-A first-time user's short run through the whole service path (`nextron-cookbook run math max_steps=4 eval_every=2
+A first-time user's short run through the whole service path (`nexcloud-cookbook run math max_steps=4 eval_every=2
 learning_rate=1e-6`, three evaluations): 478 s, MATH-500 34.8% -> 37.0% -> 40.6% at steps 0, 2, 4. The lower learning
 rate moves more slowly than the 2e-6 above.
 
 ## code
 
-`nextron-cookbook run code` (32 problems x 8 episodes, up to two turns of 4,096 tokens, learning rate 2e-6), 687
+`nexcloud-cookbook run code` (32 problems x 8 episodes, up to two turns of 4,096 tokens, learning rate 2e-6), 687
 held-out Codeforces and LiveCodeBench problems, one episode each.
 
 Two runs:
@@ -47,14 +47,14 @@ trained tokens/s/GPU, 192-225 s in total; 0.9-1.2M tokens trained per step. The 
 
 ## gsm8k
 
-`nextron-cookbook run gsm8k` from a laptop: 3 steps in 93 s straight to the run's gateway (45 s for the first,
+`nexcloud-cookbook run gsm8k` from a laptop: 3 steps in 93 s straight to the run's gateway (45 s for the first,
 23-24 s after) and 44.5 / 24.7 / 24.7 s a step through the service path (API, relay, cluster agent): the relay adds
 about a second a step. `env/all/correct` 0.98, 0.94; base accuracy is already 98%, so there is nothing to gain. A step here
 trains only about 31K tokens, so the fixed cost of a step (about 7 s) dominates and tokens/s/GPU reads low (510-540).
 
 ## sl
 
-`nextron-cookbook run sl` (the cookbook's `sl_basic`, `loss_fn=cross_entropy`, 128 conversations of no_robots a step,
+`nexcloud-cookbook run sl` (the cookbook's `sl_basic`, `loss_fn=cross_entropy`, 128 conversations of no_robots a step,
 learning rate 1e-5): train NLL 2.17, 1.81, 1.65, 1.70, 1.46 over the first five steps; with `eval_every=2`, test NLL
 2.29 at step 0 and 1.71 at step 2 (500 conversations, `compute_logprobs`). A step trains in 8.5 s; the
 cookbook's own rendering of a batch takes over a minute on one CPU core, which is what you wait for. These numbers

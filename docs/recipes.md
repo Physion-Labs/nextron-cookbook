@@ -1,13 +1,13 @@
 # Recipes
 
-Each recipe is the cookbook's own module with arguments that were measured on NexCloud. `nextron-cookbook show <name>`
-prints the command; `nextron-cookbook run <name> key=value ...` runs it with your changes. Logs go to
+Each recipe is the cookbook's own module with arguments that were measured on NexCloud. `nexcloud-cookbook show <name>`
+prints the command; `nexcloud-cookbook run <name> key=value ...` runs it with your changes. Logs go to
 `runs/<name>-<time>/` (`metrics.jsonl`, the cookbook's HTML traces).
 
-An RL run holds one training loop, so each `nextron-cookbook run` needs its own RL run: start, wait,
+An RL run holds one training loop, so each `nexcloud-cookbook run` needs its own RL run: start, wait,
 `eval "$(nextron-cloud rl env rl_...)"` again, run, stop.
 
-The recipes are set up for `qwen3.8-27b` (its tokenizer and chat template): `nextron-cookbook run` refuses an RL run
+The recipes are set up for `qwen3.8-27b` (its tokenizer and chat template): `nexcloud-cookbook run` refuses an RL run
 of another model.
 
 ## Reading the results
@@ -32,7 +32,7 @@ minutes; the code recipe's 687 problems: about 20 minutes).
 ## gsm8k: is the RL run working?
 
 ```bash
-nextron-cookbook run gsm8k
+nexcloud-cookbook run gsm8k
 ```
 
 3 steps of 16 problems x 4 replies, 23-45 s a step. The base model already gets 98% of GSM8K, so the reward does not
@@ -42,8 +42,8 @@ successfully`, `env/all/correct` near 0.98 and the `nextron/*` metrics.
 ## math: held-out accuracy
 
 ```bash
-nextron-cookbook run math                 # 20 steps, MATH-500 at steps 0, 10 and 20; about 25 minutes
-nextron-cookbook run math max_steps=60    # the run in docs/results.md
+nexcloud-cookbook run math                 # 20 steps, MATH-500 at steps 0, 10 and 20; about 25 minutes
+nexcloud-cookbook run math max_steps=60    # the run in docs/results.md
 ```
 
 64 problems x 8 replies per step, replies capped at 512 tokens. With thinking off the base model runs out of room on
@@ -62,7 +62,7 @@ export SANDBOX_URL=http://127.0.0.1:8080/run_code
 
 nextron-cloud rl start --model qwen3.8-27b --max-hours 3 --max-context 16384 --yes
 nextron-cloud rl wait rl_... && eval "$(nextron-cloud rl env rl_...)"
-nextron-cookbook run code
+nexcloud-cookbook run code
 nextron-cloud rl stop rl_... --wait
 ```
 
@@ -73,7 +73,7 @@ training 45-60 s) and the evaluation on 687 held-out problems about 20 minutes, 
 ## sl: supervised fine-tuning through an RL run
 
 ```bash
-nextron-cookbook run sl
+nexcloud-cookbook run sl
 ```
 
 The cookbook's `sl_basic` on no_robots: `loss_fn=cross_entropy`, one step per batch of 128 conversations, test-set

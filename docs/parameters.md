@@ -5,11 +5,11 @@
 Everything the cookbook exposes is yours to set, because the cookbook's code runs on your machine:
 
 ```bash
-nextron-cookbook run math group_size=16 groups_per_batch=32 max_tokens=1024 temperature=0.8 \
+nexcloud-cookbook run math group_size=16 groups_per_batch=32 max_tokens=1024 temperature=0.8 \
     num_substeps=2 max_steps=40 eval_every=5 seed=1 wandb_project=my-project
 ```
 
-`nextron-cookbook show <recipe>` prints the full command. Batch shape (`group_size`, `groups_per_batch`), reply
+`nexcloud-cookbook show <recipe>` prints the full command. Batch shape (`group_size`, `groups_per_batch`), reply
 length, temperature, the number of optimizer steps per batch, evaluation and logging are all here.
 
 ## 2. Optimizer: per step
@@ -41,7 +41,7 @@ training_client.optim_step(tinker.AdamParams(learning_rate=2e-6, beta1=0.9, beta
 | `cross_entropy` | none; weights must be 0 or one value per sequence |
 
 ```bash
-nextron-cookbook run math loss_fn=ppo 'loss_fn_config={"clip_low_threshold": 0.9, "clip_high_threshold": 1.1}'
+nexcloud-cookbook run math loss_fn=ppo 'loss_fn_config={"clip_low_threshold": 0.9, "clip_high_threshold": 1.1}'
 ```
 
 ## 4. RL run settings: fixed when the run is started
